@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --color-obsidian: #171513;
+  --color-walnut: #30251E;
+  --color-gold: #B4935B;
+  --color-parchment: #E2D2B5;
+  --color-burgundy: #563A43;
+  --color-teal: #263B40;
+  --color-mist: #78918B;
+}
+
+@layer base {
+  html {
+    background-color: #171513;
+    color: #E2D2B5;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #171513;
+    color: #E2D2B5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cinzel", Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171513;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3B2E26;
+  border: 1px solid #B4935B40;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #563A43;
+}
+
+/* Archival parchment surface texture */
+.parchment-surface {
+  background-color: #E2D2B5;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 248, 232, 0.45) 0%, transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(164, 130, 82, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(180, 147, 91, 0.08) 0%, rgba(48, 37, 30, 0.06) 100%);
+  color: #241C16;
+}
+
+/* Subtle drop cap for story prose */
+.story-drop-cap::first-letter {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.35rem;
+  color: #B4935B;
+  font-weight: 600;
+}
+
+.story-drop-cap-parchment::first-letter {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.35rem;
+  color: #563A43;
+  font-weight: 600;
+}
+
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.02);
+  }
+}
+
+.animate-mist {
+  animation: mistDrift 26s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mist {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

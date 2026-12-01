@@ -1,0 +1,6 @@
+{
+  "name": "The Seventh Kingdom",
+  "description": "An immersive interactive fantasy novel, world atlas, royal archives, and enchanted bestiary across seven ancient kingdoms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
